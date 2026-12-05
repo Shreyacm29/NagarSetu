@@ -73,6 +73,19 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === 'GET' && route === '/api/auth/me') { const session = auth(req); if (!session) return json(res, 401, { error:'Please sign in.' }); const user = readDb().users.find(u => u.id === session.sub); return user ? json(res, 200, { user:safeUser(user) }) : json(res, 401, { error:'Account not found.' }); }
     if (req.method === 'GET' && route === '/api/admin/summary') { if(!auth(req,'admin'))return json(res,403,{error:'Admin access required.'}); const complaints=readDb().complaints; return json(res,200,{total:complaints.length,pending:complaints.filter(c=>c.status==='Pending').length,inProgress:complaints.filter(c=>c.status==='In Progress').length,resolved:complaints.filter(c=>c.status==='Resolved').length}); }
+    if (req.method === 'GET' && route === '/api/admin/complaints') {
+      if (!auth(req, 'admin')) return json(res, 403, { error: 'Admin access required.' });
+      const db = readDb();
+      const usersById = new Map(db.users.map(user => [user.id, user]));
+      const complaints = db.complaints
+        .slice()
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+        .map(complaint => {
+          const reporter = usersById.get(complaint.userId);
+          return { ...clean(complaint), reporterEmail: reporter?.email || 'Unavailable' };
+        });
+      return json(res, 200, { complaints });
+    }
     if (req.method === 'GET' && route === '/api/complaints') { const db = readDb(); let list = db.complaints; const session = auth(req); if (url.searchParams.get('mine') === 'true') { if (!session) return json(res, 401, { error:'Please sign in.' }); list = list.filter(c => c.userId === session.sub); } if (url.searchParams.has('status')) list = list.filter(c => c.status === url.searchParams.get('status')); if (url.searchParams.has('category')) list = list.filter(c => c.category === url.searchParams.get('category')); return json(res, 200, { complaints:list.sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).map(clean) }); }
     if (req.method === 'POST' && route === '/api/complaints') {
       const session = auth(req); if (!session) return json(res, 401, { error:'Sign in to submit a complaint.' }); const body = await parseBody(req);
