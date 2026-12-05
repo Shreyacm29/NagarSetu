@@ -1,0 +1,8 @@
+{
+  "name": "nagarsetu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NagarSetu civic issue reporting prototype",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js" }
+}

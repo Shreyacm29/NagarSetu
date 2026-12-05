@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | NagarSetu</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">N</span>
+                <span>Nagar<span class="logo-highlight">Setu</span></span>
+            </a>
+
+            <a href="index.html" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+    </header>
+
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+            <div class="auth-heading">
+
+                <div class="auth-brand-icon">N</div>
+
+                <span class="eyebrow">WELCOME BACK</span>
+
+                <h1>Login to NagarSetu</h1>
+
+                <p>
+                    Your neighbourhood needs your voice.
+                    Sign in to continue.
+                </p>
+
+            </div>
+
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                            minlength="6"
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                            aria-label="Show password"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-options">
+
+                    <label class="remember-label">
+                        <input type="checkbox" id="rememberMe">
+                        Remember me
+                    </label>
+
+                    <a href="#" class="forgot-link" id="forgotPassword">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+
+                <button type="submit" class="auth-submit">
+                    Login to Your Account →
+                </button>
+
+                <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+
+            </form>
+
+
+            <div class="auth-divider">
+                <span>OR</span>
+            </div>
+
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="register.html">Create Account</a>
+            </p>
+
+
+            <div class="admin-entry">
+                <p>Administrator?</p>
+                <a href="admin-setup.html">Set up the first admin account →</a>
+                <p>Existing admins sign in here and open the admin dashboard.</p>
+            </div>
+
+        </section>
+
+
+        <div class="auth-footer">
+            Your Street. Your Voice. Our Responsibility.
+        </div>
+
+    </main>
+
+    <script src="js/api.js"></script><script src="js/login.js"></script>
+
+</body>
+</html>
+

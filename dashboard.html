@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Dashboard | NagarSetu</title>
+
+    <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">NagarSetu</a>
+            <div class="dashboard-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="report.html">Report Issue</a>
+                <a href="explore.html">Explore</a>
+                <a href="track.html">Track Complaint</a>
+                <a href="index.html" data-logout>Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+            <div>
+                <p class="welcome-label">CITIZEN PORTAL</p>
+                <h1>Welcome to NagarSetu!</h1>
+                <p>Your voice matters. Let's make our neighbourhood better.</p>
+            </div>
+
+            <a href="report.html" class="primary-btn">
+                + Report an Issue
+            </a>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <p>Total Complaints</p>
+                <h2 id="totalComplaints">0</h2>
+                <span>All reported issues</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <p>Pending</p>
+                <h2 id="pendingComplaints">0</h2>
+                <span>Awaiting action</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🔧</div>
+                <p>In Progress</p>
+                <h2 id="progressComplaints">0</h2>
+                <span>Currently being handled</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <p>Resolved</p>
+                <h2 id="resolvedComplaints">0</h2>
+                <span>Successfully resolved</span>
+            </div>
+
+        </section>
+
+        <section class="dashboard-content">
+
+            <div class="dashboard-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>What would you like to do today?</p>
+                    </div>
+                </div>
+
+                <div class="action-grid">
+
+                    <a href="report.html" class="action-card">
+                        <span>📝</span>
+                        <h3>Report an Issue</h3>
+                        <p>Register a new civic complaint.</p>
+                    </a>
+
+                    <a href="explore.html" class="action-card">
+                        <span>🔍</span>
+                        <h3>Explore Issues</h3>
+                        <p>View issues reported by citizens.</p>
+                    </a>
+
+                    <a href="track.html" class="action-card">
+                        <span>📍</span>
+                        <h3>Track Complaint</h3>
+                        <p>Check the progress of an issue.</p>
+                    </a>
+
+                    <a href="explore.html" class="action-card">
+                        <span>🤝</span>
+                        <h3>Support Community</h3>
+                        <p>Upvote issues that need attention.</p>
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="dashboard-panel recent-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Recent Complaints</h2>
+                        <p>Keep track of your reported issues.</p>
+                    </div>
+                    <a href="explore.html">View all</a>
+                </div>
+
+                <div id="recentComplaints" class="recent-empty">
+                    <span>📂</span>
+                    <h3>No complaints yet</h3>
+                    <p>Your reported complaints will appear here.</p>
+                    <a href="report.html" class="text-link">
+                        Report your first issue
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="community-banner">
+            <div>
+                <h2>A better neighbourhood starts with you.</h2>
+                <p>Report problems, support your community and create change.</p>
+            </div>
+            <a href="explore.html" class="secondary-btn">
+                Explore Community Issues
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="dashboard-footer">
+        <p>© 2026 NagarSetu. Your Street. Your Voice. Our Responsibility.</p>
+    </footer>
+
+    <script src="js/api.js"></script><script src="js/session.js"></script><script src="js/dashboard.js"></script>
+</body>
+</html>
+

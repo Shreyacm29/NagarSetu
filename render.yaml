@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: nagarsetu
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NAGARSETU_SECRET
+        generateValue: true
+      - key: NAGARSETU_ADMIN_SETUP_KEY
+        generateValue: true
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
