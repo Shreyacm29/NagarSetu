@@ -51,6 +51,11 @@ const clean = c => ({ id:c.id, title:c.title, category:c.category, location:c.lo
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`); const route = url.pathname;
   if (req.method === 'GET' && route === '/api/health') return json(res, 200, { ok:true, service:'NagarSetu API' });
+  if (process.env.SITE_MAINTENANCE === 'true') {
+    if (route.startsWith('/api/')) return json(res, 503, { error:'NagarSetu is temporarily unavailable while its safety review is in progress.' });
+    res.writeHead(503, { 'Content-Type':'text/html; charset=utf-8', 'Cache-Control':'no-store', 'Retry-After':'3600' });
+    return res.end(fs.readFileSync(path.join(ROOT, 'maintenance.html')));
+  }
   try {
     if (req.method === 'POST' && route === '/api/auth/register') {
       const body = await parseBody(req); const name = String(body.name || '').trim(); const email = String(body.email || '').trim().toLowerCase(); const phone=String(body.phone||'').trim(); const password = String(body.password || '');

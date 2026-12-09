@@ -11,6 +11,8 @@ services:
         generateValue: true
       - key: NAGARSETU_ADMIN_SETUP_KEY
         generateValue: true
+      - key: SITE_MAINTENANCE
+        value: "true"
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_SERVICE_ROLE_KEY
